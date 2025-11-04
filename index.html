@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Paulinho dos Leilões - Comunidade de Leilões e Vídeo Aulas">
+    <meta name="theme-color" content="#1e3a8a">
+    
+    <!-- PWA Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Paulinho Leilões">
+    <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiUGF1bGluaG8gZG9zIExlaWzDtWVzIiwic2hvcnRfbmFtZSI6IlBhdWxpbmhvIiwic3RhcnRfdXJsIjoiLyIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwiYmFja2dyb3VuZF9jb2xvciI6IiMxZTNhOGEiLCJ0aGVtZV9jb2xvciI6IiMxZTNhOGEiLCJpY29ucyI6W3sic3JjIjoiZGF0YTppbWFnZS9zdmcreG1sLCUzQ3N2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxOTInIGhlaWdodD0nMTkyJyUzRSUzQ3JlY3Qgd2lkdGg9JzE5MicgaGVpZ2h0PScxOTInIGZpbGw9JyUyMzFlM2E4YScvJTNFJTNDdGV4dCB4PSc1MCUyNScgeT0nNTAlMjUnIGZvbnQtc2l6ZT0nODAnIGZpbGw9JyUyM2ZiYjQxOCcgZm9udC1mYW1pbHk9J0FyaWFsJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyUzRVAlM0MvdGV4dCUzRSUzQy9zdmclM0UiLCJzaXplcyI6IjE5MngxOTIiLCJ0eXBlIjoiaW1hZ2Uvc3ZnK3htbCJ9XX0=">
+    
+    <link rel="preconnect" href="https://www.youtube.com">
+    <title>Paulinho dos Leilões</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* 1. Transição suave para todas as propriedades de cor e fundo */
+        *, *::before, *::after {
+            transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+        }
+
+        /* 2. Definição das variáveis de cor para o tema escuro (padrão) */
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            --bg-primary: #1e293b;
+            --bg-secondary: #1e293b; /* Cor para header, sidebar, popups */
+            --bg-card: rgba(30, 41, 59, 0.8);
+            --bg-interactive: #334155;
+            --bg-interactive-hover: #475569;
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --text-accent: #fbbf24;
+            --border-color: rgba(148, 163, 184, 0.2);
+            --chat-bubble-admin: #1e3a8a;
+            --chat-bubble-user: #334155;
+        }
+
+        /* 3. Redefinição das variáveis para o tema claro */
+        html.light {
+            --bg-gradient: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            --bg-primary: #f1f5f9;
+            --bg-secondary: #ffffff;
+            --bg-card: rgba(255, 255, 255, 0.8);
+            --bg-interactive: #e2e8f0;
+            --bg-interactive-hover: #cbd5e1;
+            --text-primary: #1e293b;
+            --text-secondary: #475569;
+            --text-accent: #f59e0b;
+            --border-color: rgba(30, 41, 59, 0.1);
+            --chat-bubble-admin: #dbeafe;
+            --chat-bubble-user: #e2e8f0;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-primary);
+        }
+
+        .sidebar-active {
+            transform: translateX(0);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(251, 191, 36, 0.3);
+        }
+        
+        .card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            border-color: rgba(251, 191, 36, 0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .menu-item {
+            transition: all 0.2s ease;
+        }
+        
+        .menu-item:hover {
+            background-color: rgba(251, 191, 36, 0.1);
+            border-left-color: var(--text-accent);
+        }
+        
+        .menu-item.active {
+            background-color: rgba(251, 191, 36, 0.15);
+            border-left-color: var(--text-accent);
+        }
+        
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 bg-[var(--bg-secondary)] shadow-md z-50 border-b border-[var(--border-color)]">
+        <div class="flex items-center justify-between px-4 py-3 md:py-4">
+            <div class="flex items-center gap-4">
+                <!-- O botão de menu foi removido, pois a barra lateral agora é fixa -->
+                <h1 id="mainHeaderTitle" class="text-xl md:text-2xl font-bold gradient-text cursor-pointer">Paulinho dos Leilões</h1>
+            </div>
+            <!-- Profile Icon and Popup -->
+            <div class="relative">
+                <button id="profileBtn" class="w-10 h-10 rounded-full bg-[var(--bg-interactive)] hover:bg-[var(--bg-interactive-hover)] flex items-center justify-center">
+                    <svg class="w-6 h-6 text-[var(--text-accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                    </svg>
+                </button>
+                <div id="profilePopup" class="hidden absolute right-0 mt-2 w-72 bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-xl shadow-xl z-50 p-4 transition-all duration-300 origin-top-right transform opacity-0 scale-95">
+                    <div class="flex items-center gap-4 mb-4">
+                        <!-- Placeholder para a foto do lead -->
+                        <div class="w-14 h-14 rounded-full bg-[var(--bg-interactive)] flex items-center justify-center">
+                            <svg class="w-8 h-8 text-[var(--text-secondary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                        </div>
+                        <div>
+                            <p id="profileName" class="font-bold text-lg text-[var(--text-primary)]">Nome do Usuário</p>
+                            <p id="profileEmail" class="text-sm text-[var(--text-secondary)]">usuario@email.com</p>
+                        </div>
+                    </div>
+                    <hr class="border-[var(--border-color)] my-2">
+                    <nav class="flex flex-col gap-1">
+                        <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-[var(--bg-interactive)] cursor-not-allowed opacity-50">
+                            <svg class="w-5 h-5 text-[var(--text-secondary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                            <span>Meu Perfil</span>
+                        </a>
+                        <a href="#" id="logoutBtn" class="flex items-center gap-3 px-3 py-2 rounded-lg text-red-400 hover:bg-red-500/10">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                            <span>Sair</span>
+                        </a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed left-0 top-16 bottom-0 w-20 lg:w-64 bg-[var(--bg-secondary)] border-r border-[var(--border-color)] z-40 overflow-y-auto scrollbar-hide transition-all duration-300">
+        <nav class="p-2 lg:p-4 space-y-2">
+            <div class="mb-6">
+                <h2 class="hidden lg:block text-[var(--text-accent)] font-semibold text-xs uppercase tracking-wider mb-3 text-left">Comunidade</h2>
+                <button class="menu-item w-full text-left px-3 py-3 rounded-lg flex items-center justify-center lg:justify-start gap-3 text-[var(--text-primary)] active" data-section="comunidade" data-filter="agenteia">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8V4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0zM9 10v2a3 3 0 003 3h0a3 3 0 003-3v-2m-6 0h6"></path>
+                    </svg>
+                    <span class="hidden lg:inline-block">Agente IA</span>
+               </button>
+                <button class="menu-item w-full text-left px-3 py-3 rounded-lg flex items-center justify-center lg:justify-start gap-3 text-[var(--text-primary)]" data-section="comunidade" data-filter="geral">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                    </svg>
+                    <span class="hidden lg:inline-block">Grupo Geral</span>
+                </button>
+                <button class="menu-item w-full text-left px-3 py-3 rounded-lg flex items-center justify-center lg:justify-start gap-3 text-[var(--text-primary)]" data-section="comunidade" data-filter="arrematacoes">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span class="hidden lg:inline-block">Arrematações</span>
+                </button>
+                <button class="menu-item w-full text-left px-3 py-3 rounded-lg flex items-center justify-center lg:justify-start gap-3 text-[var(--text-primary)]" data-section="comunidade" data-filter="casas">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                    </svg>
+                    <span class="hidden lg:inline-block">Casas</span>
+                </button>
+                <button class="menu-item w-full text-left px-3 py-3 rounded-lg flex items-center justify-center lg:justify-start gap-3 text-[var(--text-primary)]" data-section="comunidade" data-filter="apartamentos">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                    </svg>
+                    <span class="hidden lg:inline-block">Apartamentos</span>
+                </button>
+                <button class="menu-item w-full text-left px-3 py-3 rounded-lg flex items-center justify-center lg:justify-start gap-3 text-[var(--text-primary)]" data-section="comunidade" data-filter="materiais">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                    </svg>
+                    <span class="hidden lg:inline-block">Materiais</span>
+                </button>
+            </div>
+            
+            <hr class="border-[var(--border-color)] my-4">
+
+            <div>
+                <h2 class="hidden lg:block text-[var(--text-accent)] font-semibold text-xs uppercase tracking-wider mb-3 text-left">Vídeo Aulas</h2>
+                <button class="menu-item w-full text-left px-3 py-3 rounded-lg flex items-center justify-center lg:justify-start gap-3 text-[var(--text-primary)]" data-section="videos">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                    </svg>
+                    <span class="hidden lg:inline-block">Todas as Aulas</span>
+                </button>
+            </div>
+
+            <hr class="border-[var(--border-color)] my-4">
+
+            <div>
+                <button id="themeToggleBtn" class="menu-item w-full text-left px-3 py-3 rounded-lg flex items-center justify-center lg:justify-start gap-3 text-[var(--text-primary)]">
+                    <svg id="theme-icon-dark" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    <svg id="theme-icon-light" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    <span class="hidden lg:inline-block">Alternar Tema</span>
+                </button>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="mainContent" class="ml-20 lg:ml-64 mt-16 min-h-screen p-4 md:p-8 transition-all duration-300">
+        <!-- Comunidade Section -->
+        <div id="comunidadeSection" class="fade-in">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 id="communityTitle" class="text-2xl md:text-3xl font-bold text-[var(--text-accent)]">Agente IA</h2>
+                    <button id="addPostBtn" class="px-4 py-2 rounded-lg btn-primary text-blue-950 font-semibold">
+                        + Novo Post
+                    </button>
+                </div>
+                
+                <!-- Add Post Form (Admin Only) -->
+                <div id="addPostForm" class="hidden card rounded-xl p-6 mb-6">
+                    <h3 class="text-xl font-semibold text-[var(--text-accent)] mb-4">Criar Novo Post</h3>
+                    <form id="postForm" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Categoria</label>
+                            <select id="postCategory" class="w-full px-4 py-2 rounded-lg bg-[var(--bg-interactive)] border border-[var(--border-color)] focus:border-[var(--text-accent)] focus:outline-none">
+                                <option value="geral">Grupo Geral</option>
+                                <option value="arrematacoes">Arrematações</option>
+                                <option value="casas">Casas</option>
+                                <option value="apartamentos">Apartamentos</option>
+                                <option value="materiais">Materiais de Construção</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Título</label>
+                            <input type="text" id="postTitle" required class="w-full px-4 py-2 rounded-lg bg-[var(--bg-interactive)] border border-[var(--border-color)] focus:border-[var(--text-accent)] focus:outline-none" placeholder="Digite o título do post">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Conteúdo</label>
+                            <textarea id="postContent" required rows="4" class="w-full px-4 py-2 rounded-lg bg-[var(--bg-interactive)] border border-[var(--border-color)] focus:border-[var(--text-accent)] focus:outline-none" placeholder="Digite o conteúdo do post"></textarea>
+                        </div>
+                        <div class="flex gap-3">
+                            <button type="submit" class="px-6 py-2 rounded-lg btn-primary text-blue-950 font-semibold">Publicar</button>
+                            <button type="button" id="cancelPostBtn" class="px-6 py-2 rounded-lg bg-[var(--bg-interactive)] hover:bg-[var(--bg-interactive-hover)] font-semibold">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Posts Container -->
+                <div id="postsContainer" class="space-y-4">
+                    <!-- Posts will be loaded here -->
+                </div>
+
+                <!-- Footer para canais normais -->
+                <div id="adminOnlyFooter" class="text-center mt-6">
+                    <p class="text-xs text-[var(--text-secondary)] bg-[var(--bg-interactive)]/50 rounded-full px-4 py-1 inline-block">Somente administradores podem enviar mensagens.</p>
+                </div>
+
+                <!-- Formulário de Chat para Agente IA -->
+                <div id="iaChatForm" class="hidden mt-4">
+                    <form id="iaMessageForm" class="flex items-center gap-2 p-2 bg-[var(--bg-secondary)] rounded-xl border border-[var(--border-color)]">
+                        <label for="iaImageUpload" class="cursor-pointer p-2 text-[var(--text-secondary)] hover:text-[var(--text-accent)]">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                            <input type="file" id="iaImageUpload" class="hidden" accept="image/*">
+                        </label>
+                        <input type="text" id="iaMessageInput" class="w-full px-4 py-2 rounded-lg bg-[var(--bg-interactive)] border border-[var(--border-color)] focus:border-[var(--text-accent)] focus:outline-none" placeholder="Digite sua mensagem...">
+                        <button type="submit" class="p-3 rounded-full btn-primary text-blue-950">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"></path></svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Videos Catalog Section -->
+        <div id="videosSection" class="hidden fade-in">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl md:text-3xl font-bold text-[var(--text-accent)]">Vídeo Aulas</h2>
+                </div>
+                
+                <!-- O formulário de adicionar vídeo foi removido -->
+                
+                <!-- Videos Grid -->
+                <div id="videosContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Videos will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Video Detail Section -->
+        <div id="videoDetailSection" class="hidden fade-in">
+            <div class="max-w-5xl mx-auto">
+                <button id="backToVideos" class="mb-6 flex items-center gap-2 text-[var(--text-accent)] hover:opacity-80">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                    </svg>
+                    Voltar para Aulas
+                </button>
+                
+                <div class="card rounded-xl p-6 mb-6">
+                    <h2 id="videoDetailTitle" class="text-2xl md:text-3xl font-bold text-[var(--text-accent)] mb-4"></h2>
+                    <div id="videoPlayer" class="video-container rounded-lg overflow-hidden mb-4"></div>
+                    <p id="videoDetailDescription" class="text-[var(--text-secondary)] leading-relaxed"></p>
+                </div>
+                
+                <!-- Comments Section -->
+                <div class="card rounded-xl p-6">
+                    <h3 class="text-xl font-semibold text-[var(--text-accent)] mb-4">Comentários</h3>
+                    
+                    <!-- Add Comment Form -->
+                    <div class="mb-6">
+                        <form id="commentForm" class="space-y-3">
+                            <div>
+                                <input type="text" id="commentAuthor" required class="w-full px-4 py-2 rounded-lg bg-[var(--bg-interactive)] border border-[var(--border-color)] focus:border-[var(--text-accent)] focus:outline-none" placeholder="Seu nome">
+                            </div>
+                            <div>
+                                <textarea id="commentText" required rows="3" class="w-full px-4 py-2 rounded-lg bg-[var(--bg-interactive)] border border-[var(--border-color)] focus:border-[var(--text-accent)] focus:outline-none" placeholder="Escreva seu comentário..."></textarea>
+                            </div>
+                            <button type="submit" class="px-6 py-2 rounded-lg btn-primary text-blue-950 font-semibold">Enviar Comentário</button>
+                        </form>
+                    </div>
+                    
+                    <!-- Comments List -->
+                    <div id="commentsContainer" class="space-y-4">
+                        <!-- Comments will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Login Overlay -->
+    <div id="loginOverlay" class="fixed inset-0 z-[100] flex items-center justify-center p-4" style="background: var(--bg-gradient);">
+        <div class="w-full max-w-sm card rounded-2xl p-8 shadow-2xl">
+            <div class="text-center mb-6">
+                <h1 class="text-3xl font-bold gradient-text">Paulinho dos Leilões</h1>
+                <p class="text-[var(--text-secondary)] mt-2">Acesse sua conta para continuar</p>
+            </div>
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <label for="username" class="block text-sm font-medium mb-2 text-[var(--text-secondary)]">Usuário</label>
+                    <input type="text" id="username" required class="w-full px-4 py-2 rounded-lg bg-[var(--bg-interactive)] border border-[var(--border-color)] focus:border-[var(--text-accent)] focus:outline-none" placeholder="Digite seu usuário">
+                </div>
+                <div>
+                    <label for="password" class="block text-sm font-medium mb-2 text-[var(--text-secondary)]">Senha</label>
+                    <input type="password" id="password" required class="w-full px-4 py-2 rounded-lg bg-[var(--bg-interactive)] border border-[var(--border-color)] focus:border-[var(--text-accent)] focus:outline-none" placeholder="Digite sua senha">
+                </div>
+                <p id="loginError" class="text-red-500 text-sm text-center hidden">Usuário ou senha inválidos.</p>
+                <div class="pt-2">
+                    <button type="submit" class="w-full px-6 py-3 rounded-lg btn-primary text-blue-950 font-bold text-lg">Entrar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getFirestore, collection, addDoc, query, where, orderBy, onSnapshot, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+        import { getStorage, ref, uploadBytes, getDownloadURL } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js';
+
+        // Firebase Configuration - REPLACE WITH YOUR CONFIG
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const storage = getStorage(app);
+
+        // State Management
+        let currentFilter = 'agenteia'; // Inicia no Agente IA
+        let currentVideoId = null;
+        let unsubscribeComments = null; // Variável para armazenar a função de unsubscribe do listener de comentários
+
+        // DOM Elements
+        const loginOverlay = document.getElementById('loginOverlay');
+        const loginForm = document.getElementById('loginForm');
+        const loginError = document.getElementById('loginError');
+        const mainAppContent = [document.querySelector('header'), document.querySelector('aside'), document.querySelector('main')];
+        const sidebar = document.getElementById('sidebar');
+        const menuItems = document.querySelectorAll('.menu-item');
+        const comunidadeSection = document.getElementById('comunidadeSection');
+        const videosSection = document.getElementById('videosSection');
+        const videoDetailSection = document.getElementById('videoDetailSection');
+        const addPostBtn = document.getElementById('addPostBtn');
+        const addPostForm = document.getElementById('addPostForm');
+        const cancelPostBtn = document.getElementById('cancelPostBtn');
+        const postForm = document.getElementById('postForm');
+        const postsContainer = document.getElementById('postsContainer');
+        const videosContainer = document.getElementById('videosContainer');
+        const backToVideos = document.getElementById('backToVideos');
+        const commentForm = document.getElementById('commentForm');
+        const commentsContainer = document.getElementById('commentsContainer');
+        const adminOnlyFooter = document.getElementById('adminOnlyFooter');
+        const iaChatForm = document.getElementById('iaChatForm');
+        const iaMessageForm = document.getElementById('iaMessageForm');
+        const iaMessageInput = document.getElementById('iaMessageInput');
+        const iaImageUpload = document.getElementById('iaImageUpload');
+        const communityTitle = document.getElementById('communityTitle');
+        const mainHeaderTitle = document.getElementById('mainHeaderTitle');
+        const profileBtn = document.getElementById('profileBtn');
+        const profilePopup = document.getElementById('profilePopup');
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const profileName = document.getElementById('profileName');
+        const profileEmail = document.getElementById('profileEmail');
+        const themeIconDark = document.getElementById('theme-icon-dark');
+        const themeIconLight = document.getElementById('theme-icon-light');
+
+        // Perfil do Administrador para posts da comunidade
+        const adminProfile = {
+            name: "Paulinho dos Leilões", // Nome do Paulinho
+            pic: "images/perfil1.jpg" // Foto do Paulinho
+        };
+
+        // Reset header title on click
+        mainHeaderTitle.addEventListener('click', () => {
+            mainHeaderTitle.textContent = 'Paulinho dos Leilões';
+        });
+
+        // --- Authentication System ---
+        function showApp() {
+            loginOverlay.classList.add('hidden');
+            mainAppContent.forEach(el => el.classList.remove('hidden'));
+        }
+
+        function showLogin() {
+            loginOverlay.classList.remove('hidden');
+            mainAppContent.forEach(el => el.classList.add('hidden'));
+        }
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            // Hardcoded credentials check
+            if (username === 'Yan' && password === '3515') {
+                sessionStorage.setItem('isLoggedIn', 'true');
+                sessionStorage.setItem('username', username);
+                profileName.textContent = username;
+                profileEmail.textContent = 'Acesso de Lead'; // Placeholder
+                showApp();
+            } else {
+                loginError.classList.remove('hidden');
+                loginForm.classList.add('shake');
+                setTimeout(() => loginForm.classList.remove('shake'), 500);
+            }
+        });
+
+        logoutBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            sessionStorage.clear();
+            location.reload();
+        });
+
+        // Check login status on page load
+        if (sessionStorage.getItem('isLoggedIn') === 'true') {
+            profileName.textContent = sessionStorage.getItem('username');
+            profileEmail.textContent = 'Acesso de Lead'; // Placeholder
+            showApp();
+        } else {
+            showLogin();
+        }
+
+        // Theme Toggle
+        const applyTheme = (theme) => {
+            if (theme === 'dark') {
+                document.documentElement.classList.remove('light');
+                themeIconDark.classList.remove('hidden');
+                themeIconLight.classList.add('hidden');
+            } else {
+                document.documentElement.classList.add('light');
+                themeIconDark.classList.add('hidden');
+                themeIconLight.classList.remove('hidden');
+            }
+        };
+
+        themeToggleBtn.addEventListener('click', () => {
+            const currentTheme = localStorage.getItem('theme') || 'dark';
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme', newTheme);
+            applyTheme(newTheme);
+        });
+
+        // Apply saved theme on load
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        applyTheme(savedTheme);
+
+
+        // Profile Popup Toggle
+        profileBtn.addEventListener('click', (e) => {
+            e.stopPropagation(); // Impede que o clique feche o popup imediatamente
+            profilePopup.classList.toggle('hidden');
+            profilePopup.classList.toggle('opacity-0');
+            profilePopup.classList.toggle('scale-95');
+        });
+
+        // Close popups when clicking outside
+        document.addEventListener('click', (e) => {
+            // Close profile popup
+            if (!profilePopup.classList.contains('hidden') && !profilePopup.contains(e.target) && !profileBtn.contains(e.target)) {
+                profilePopup.classList.add('hidden', 'opacity-0', 'scale-95');
+            }
+        });
+
+        // Menu Navigation
+        menuItems.forEach(item => {
+            item.addEventListener('click', () => {
+                menuItems.forEach(mi => mi.classList.remove('active'));
+                item.classList.add('active');
+                
+                const section = item.dataset.section;
+                const filter = item.dataset.filter;
+                
+                // Atualiza o título do cabeçalho com o nome do tópico, exceto para o Agente IA
+                if (filter === 'agenteia') {
+                    mainHeaderTitle.textContent = 'Paulinho dos Leilões';
+                } else {
+                    mainHeaderTitle.textContent = item.querySelector('span').textContent;
+                }
+
+                if (section === 'comunidade') {
+                    currentFilter = filter;
+                    showSection('comunidade');
+                    // Lógica para mostrar/esconder formulários
+                    if (filter === 'agenteia') {
+                        communityTitle.textContent = 'Agente IA';
+                        addPostBtn.classList.add('hidden');
+                        adminOnlyFooter.classList.add('hidden');
+                        iaChatForm.classList.remove('hidden');
+                    } else {
+                        communityTitle.textContent = 'Comunidade';
+                        addPostBtn.classList.remove('hidden');
+                        adminOnlyFooter.classList.remove('hidden');
+                        iaChatForm.classList.add('hidden');
+                    }
+                    loadPosts(filter);
+                } else if (section === 'videos') {
+                    showSection('videos');
+                    loadVideos();
+                }
+            });
+        });
+
+        // Show/Hide Sections
+        function showSection(section) {
+            comunidadeSection.classList.add('hidden');
+            videosSection.classList.add('hidden');
+            videoDetailSection.classList.add('hidden');
+            
+            if (section === 'comunidade') {
+                comunidadeSection.classList.remove('hidden');
+            } else if (section === 'videos') {
+                videosSection.classList.remove('hidden');
+            } else if (section === 'videoDetail') {
+                videoDetailSection.classList.remove('hidden');
+            }
+        }
+
+        // Post Management
+        addPostBtn.addEventListener('click', () => {
+            addPostForm.classList.toggle('hidden');
+        });
+
+        cancelPostBtn.addEventListener('click', () => {
+            addPostForm.classList.add('hidden');
+            postForm.reset();
+        });
+
+        postForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const category = document.getElementById('postCategory').value;
+            const title = document.getElementById('postTitle').value;
+            const content = document.getElementById('postContent').value;
+            
+            try {
+                await addDoc(collection(db, 'posts'), {
+                    category,
+                    title,
+                    content,
+                    createdAt: serverTimestamp(),
+                    isAdmin: true, // O post é sempre de um admin
+                    author: adminProfile.name, // Adiciona o nome do autor
+                    profilePic: adminProfile.pic // Adiciona a foto de perfil do autor
+                });
+                
+                postForm.reset();
+                addPostForm.classList.add('hidden');
+                alert('Post publicado com sucesso!');
+            } catch (error) {
+                console.error('Erro ao publicar post:', error);
+                alert('Erro ao publicar post. Verifique a configuração do Firebase.');
+            }
+        });
+
+        // --- Dados de Exemplo para a Comunidade (o nome do autor do Agente IA é diferente) ---
+        const examplePosts = {
+            geral: [
+                { author: adminProfile.name, profilePic: adminProfile.pic, content: "Olá comunidade! Bem-vindos ao nosso canal oficial. Fiquem atentos para novidades e dicas exclusivas sobre leilões.", createdAt: new Date(Date.now() - 3600000) },
+                { author: adminProfile.name, profilePic: adminProfile.pic, content: "Lembrete: a próxima vídeo aula sobre 'Análise de Edital' será liberada amanhã. Não percam!", createdAt: new Date() }
+            ],
+            arrematacoes: [
+                { author: adminProfile.name, profilePic: adminProfile.pic, content: "Parabéns ao membro João Silva pela excelente arrematação de um terreno em São Paulo esta semana! 👏 Sucesso!", createdAt: new Date() }
+            ],
+            casas: [
+                { author: adminProfile.name, profilePic: adminProfile.pic, content: "Oportunidade única: Casa com 3 quartos em Belo Horizonte, lance inicial 50% abaixo do valor de mercado. Edital disponível na seção de documentos.", createdAt: new Date() }
+            ],
+            apartamentos: [
+                { author: adminProfile.name, profilePic: adminProfile.pic, content: "Fiquem de olho! Um lote de apartamentos no Rio de Janeiro entrará em leilão na próxima semana. Mais detalhes em breve.", createdAt: new Date() }
+            ],
+            materiais: [
+                { author: adminProfile.name, profilePic: adminProfile.pic, content: "Dica do dia: Leilões de materiais de construção são uma ótima forma de economizar na sua reforma. Procure por leilões da Receita Federal.", createdAt: new Date() }
+            ],
+            agenteia: [
+                { author: "Agente IA", profilePic: adminProfile.pic, content: "Olá! Eu sou o Agente IA do Paulinho dos Leilões. Como posso te ajudar hoje? Sinta-se à vontade para perguntar sobre editais, lances ou qualquer outra dúvida.", createdAt: new Date(), isAdmin: true }
+            ]
+        };
+
+        function renderPosts(postsArray) {
+            postsContainer.innerHTML = '';
+            postsArray.forEach((post) => {
+                const date = post.createdAt ? new Date(post.createdAt).toLocaleString('pt-BR', { timeStyle: 'short', dateStyle: 'short' }) : 'Agora';
+                const isAdminPost = post.isAdmin === true;
+
+                const postElement = document.createElement('div');
+                let headerHtml = '';
+
+                // Estilo diferente para admin (esquerda) e usuário (direita) no chat da IA
+                if (currentFilter === 'agenteia' && !isAdminPost) {
+                    postElement.className = `flex flex-col bg-[var(--chat-bubble-user)] rounded-xl p-3 max-w-xl lg:max-w-2xl ml-auto`; // Mensagem do usuário
+                    headerHtml = `<div class="flex items-center justify-end mb-2">
+                                    <span class="font-semibold text-[var(--text-secondary)] mr-3">Você</span>
+                                    <img src="${post.profilePic}" alt="${post.author}" class="w-8 h-8 rounded-full object-cover">
+                                  </div>`;
+                } else {
+                    postElement.className = `flex flex-col bg-[var(--chat-bubble-admin)] rounded-xl p-3 max-w-xl lg:max-w-2xl`; // Mensagem do Admin/Canal
+                    headerHtml = `<div class="flex items-center mb-2">
+                                    <img src="${post.profilePic}" alt="${post.author}" class="w-8 h-8 rounded-full mr-3 object-cover">
+                                    <span class="font-semibold text-[var(--text-accent)]">${post.author}</span>
+                                  </div>`;
+                }
+
+                postElement.innerHTML = `
+                    ${headerHtml}
+                    
+                    ${post.imageUrl ? `<img src="${post.imageUrl}" class="rounded-lg mb-2 max-h-64 object-contain">` : ''}
+                    
+                    <p class="text-[var(--text-primary)] leading-relaxed whitespace-pre-wrap">${post.content ? post.content.replace(/\n/g, '<br>') : ''}</p>
+                    <div class="self-end mt-1 flex items-center">
+                        <span class="text-sm text-[var(--text-secondary)] mr-1">${date}</span>
+                        <svg class="w-5 h-5 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                `;
+                postsContainer.appendChild(postElement);
+            });
+        }
+
+        // Load Posts
+        function loadPosts(filter) {
+            const q = query(
+                collection(db, 'posts'),
+                where('category', '==', filter),
+                orderBy('createdAt', 'asc') // Mudei para 'asc' para ordem cronológica como no WhatsApp
+            );
+            
+            onSnapshot(q, (snapshot) => {
+                if (snapshot.empty) {
+                    // Se não houver posts reais, mostra os exemplos
+                    if (examplePosts[filter]) {
+                        renderPosts(examplePosts[filter]);
+                    } else {
+                        postsContainer.innerHTML = `<div class="card rounded-xl p-8 text-center"><p class="text-[var(--text-secondary)]">Nenhum post encontrado nesta categoria.</p></div>`;
+                    }
+                    return;
+                }
+                
+                // Se houver posts reais, mostra-os
+                const realPosts = snapshot.docs.map(doc => {
+                    const data = doc.data();
+                    return { ...data, createdAt: data.createdAt.toDate() };
+                });
+                renderPosts(realPosts);
+
+            }, (error) => {
+                console.error('Erro ao carregar posts:', error);
+                postsContainer.innerHTML = `
+                    <div class="card rounded-xl p-8 text-center">
+                        <p class="text-red-500">Erro ao carregar posts. Configure o Firebase corretamente.</p>
+                    </div>
+                `;
+            });
+        }
+
+        // Chat IA Management
+        iaMessageForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const messageText = iaMessageInput.value;
+            const imageFile = iaImageUpload.files[0];
+
+            if (!messageText && !imageFile) {
+                alert("Por favor, escreva uma mensagem ou selecione uma imagem.");
+                return;
+            }
+
+            let imageUrl = null;
+
+            try {
+                // Se houver imagem, faz o upload primeiro
+                if (imageFile) {
+                    const storageRef = ref(storage, `ia-chat-images/${Date.now()}_${imageFile.name}`);
+                    const snapshot = await uploadBytes(storageRef, imageFile);
+                    imageUrl = await getDownloadURL(snapshot.ref);
+                }
+
+                // Salva a mensagem no Firestore
+                await addDoc(collection(db, 'posts'), {
+                    category: 'agenteia',
+                    content: messageText,
+                    imageUrl: imageUrl,
+                    createdAt: serverTimestamp(),
+                    isAdmin: false, // Mensagem do usuário
+                    author: "Você", // O autor da mensagem é sempre "Você" para o usuário logado
+                    profilePic: `https://via.placeholder.com/40x40/e2e8f0/1e293b?text=${sessionStorage.getItem('username').charAt(0)}` // Placeholder com a inicial
+                });
+
+                // Limpa o formulário
+                iaMessageForm.reset();
+
+            } catch (error) {
+                console.error("Erro ao enviar mensagem:", error);
+                alert("Ocorreu um erro ao enviar sua mensagem. Verifique o console para mais detalhes.");
+            }
+        });
+
+
+        // --- Vídeo Aulas (Dados Estáticos) ---
+        // PREENCHA AQUI com os dados das suas aulas
+        const staticVideos = [
+            { id: 'aula01', title: 'Aula 1: Introdução aos Leilões', description: 'Aprenda os conceitos básicos e como começar no mundo dos leilões.', youtubeId: 'dQw4w9WgXcQ' },
+            { id: 'aula02', title: 'Aula 2: Tipos de Leilão', description: 'Descubra as diferenças entre leilões judiciais e extrajudiciais.', youtubeId: 'dQw4w9WgXcQ' },
+            { id: 'aula03', title: 'Aula 3: Análise de Edital', description: 'Saiba como ler e interpretar um edital de leilão para não cair em armadilhas.', youtubeId: 'dQw4w9WgXcQ' },
+            { id: 'aula04', title: 'Aula 4: Vistoria do Imóvel', description: 'A importância de visitar o imóvel e o que observar durante a vistoria.', youtubeId: 'dQw4w9WgXcQ' },
+            { id: 'aula05', title: 'Aula 5: Estratégias de Lance', description: 'Técnicas para dar lances de forma inteligente e aumentar suas chances.', youtubeId: 'dQw4w9WgXcQ' },
+            { id: 'aula06', title: 'Aula 6: Documentação Pós-Arremate', description: 'Passo a passo da documentação necessária após arrematar um bem.', youtubeId: 'dQw4w9WgXcQ' },
+            { id: 'aula07', title: 'Aula 7: Financiamento e Pagamento', description: 'Opções de pagamento e como financiar o seu imóvel de leilão.', youtubeId: 'dQw4w9WgXcQ' },
+            { id: 'aula08', title: 'Aula 8: Desocupação do Imóvel', description: 'Procedimentos legais e dicas para a desocupação de imóveis ocupados.', youtubeId: 'dQw4w9WgXcQ' },
+            { id: 'aula09', title: 'Aula 9: Leilões de Veículos', description: 'Particularidades e cuidados ao participar de leilões de carros e motos.', youtubeId: 'dQw4w9WgXcQ' },
+            { id: 'aula10', title: 'Aula 10: Riscos e Como Evitá-los', description: 'Conheça os principais riscos envolvidos e como se proteger.', youtubeId: 'dQw4w9WgXcQ' },
+            { id: 'aula11', title: 'Aula 11: Declarando no Imposto de Renda', description: 'Como declarar corretamente seu bem arrematado no Imposto de Renda.', youtubeId: 'dQw4w9WgXcQ' },
+        ];
+
+        // Load Videos
+        function loadVideos() {
+            videosContainer.innerHTML = '';
+            
+            if (staticVideos.length === 0) {
+                videosContainer.innerHTML = `
+                    <div class="col-span-full card rounded-xl p-8 text-center">
+                        <p class="text-[var(--text-secondary)]">Nenhuma aula disponível ainda.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            staticVideos.forEach((video) => {
+                const videoElement = document.createElement('div');
+                videoElement.className = 'card rounded-xl p-4 flex flex-col';
+                videoElement.innerHTML = `
+                    <div class="aspect-video bg-[var(--bg-interactive)] rounded-lg mb-4 bg-cover bg-center" style="background-image: url('https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg');">
+                        <div class="w-full h-full flex items-center justify-center bg-black/40 backdrop-blur-sm bg-opacity-20">
+                            <svg class="w-12 h-12 text-white/80" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="flex-grow">
+                        <h3 class="text-lg font-semibold text-[var(--text-accent)] mb-2">${video.title}</h3>
+                        <p class="text-[var(--text-secondary)] text-sm mb-4 line-clamp-3">${video.description}</p>
+                    </div>
+                    <button class="w-full mt-auto px-4 py-2 rounded-lg btn-primary text-blue-950 font-semibold">
+                        Acessar Aula
+                    </button>
+                `;
+                
+                videoElement.querySelector('button').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    showVideoDetail(video.id, video);
+                });
+                
+                videosContainer.appendChild(videoElement);
+            });
+        }
+
+        // Show Video Detail
+        function showVideoDetail(videoId, video) {
+            currentVideoId = videoId;
+            // Desconecta o listener de comentários anterior, se houver
+            if (unsubscribeComments) {
+                unsubscribeComments();
+                unsubscribeComments = null;
+            }
+            showSection('videoDetail');
+            
+            document.getElementById('videoDetailTitle').textContent = video.title;
+            document.getElementById('videoDetailDescription').textContent = video.description;
+            document.getElementById('videoPlayer').innerHTML = `
+                <iframe 
+                    src="https://www.youtube.com/embed/${video.youtubeId}" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            `;
+            
+            loadComments(videoId);
+            window.scrollTo(0, 0);
+        }
+
+        // Back to Videos
+        backToVideos.addEventListener('click', () => {
+            showSection('videos');
+            currentVideoId = null;
+            // Desconecta o listener de comentários ao sair da tela de detalhes
+            if (unsubscribeComments) {
+                unsubscribeComments();
+                unsubscribeComments = null;
+            }
+            document.getElementById('videoPlayer').innerHTML = ''; // Stop video
+        });
+
+        // Comment Management
+        commentForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            if (!currentVideoId) return;
+            
+            const author = document.getElementById('commentAuthor').value;
+            const text = document.getElementById('commentText').value;
+            
+            try {
+                await addDoc(collection(db, 'videos', currentVideoId, 'comments'), {
+                    author,
+                    text,
+                    createdAt: serverTimestamp()
+                });
+                
+                commentForm.reset();
+                alert('Comentário enviado com sucesso!');
+            } catch (error) {
+                console.error('Erro ao enviar comentário:', error);
+                alert('Erro ao enviar comentário.');
+            }
+        });
+
+        // Load Comments
+        function loadComments(videoId) {
+            const q = query(
+                collection(db, 'videos', videoId, 'comments'),
+                orderBy('createdAt', 'desc')
+            );
+            
+            unsubscribeComments = onSnapshot(q, (snapshot) => { // Armazena a função de unsubscribe
+                commentsContainer.innerHTML = '';
+                
+                if (snapshot.empty) {
+                    commentsContainer.innerHTML = `
+                        <p class="text-[var(--text-secondary)] text-center py-4">Nenhum comentário ainda. Seja o primeiro!</p>
+                    `;
+                    return;
+                }
+                
+                snapshot.forEach((doc) => {
+                    const comment = doc.data();
+                    const date = comment.createdAt ? new Date(comment.createdAt.toDate()).toLocaleString('pt-BR', { timeStyle: 'short', dateStyle: 'short' }) : 'Agora';
+                    
+                    const commentElement = document.createElement('div');
+                    commentElement.className = 'bg-[var(--bg-interactive)]/50 rounded-lg p-4';
+                    commentElement.innerHTML = `
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="font-semibold text-yellow-400">${comment.author}</span>
+                            <span class="text-sm text-slate-400">${date}</span>
+                        </div>
+                        <p class="text-slate-300 whitespace-pre-wrap">${comment.text}</p>
+                    `;
+                    
+                    commentsContainer.appendChild(commentElement);
+                });
+            });
+        }
+
+        // Initialize - Load default section
+        if (sessionStorage.getItem('isLoggedIn') === 'true') loadPosts('agenteia');
+        // Garante que o formulário de chat da IA esteja visível no início
+        addPostBtn.classList.add('hidden');
+        adminOnlyFooter.classList.add('hidden');
+        iaChatForm.classList.remove('hidden');
+
+        commentForm.parentElement.classList.remove('hidden'); // Ensure comment form is visible on start
+
+        // Service Worker Registration for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                const swCode = `
+                    self.addEventListener('install', (e) => {
+                        self.skipWaiting();
+                    });
+                    
+                    self.addEventListener('activate', (e) => {
+                        self.clients.claim();
+                    });
+                    
+                    self.addEventListener('fetch', (e) => {
+                        e.respondWith(
+                            caches.match(e.request).then((response) => {
+                                return response || fetch(e.request);
+                            })
+                        );
+                    });
+                `;
+                
+                const blob = new Blob([swCode], { type: 'application/javascript' });
+                const swUrl = URL.createObjectURL(blob);
+                
+                navigator.serviceWorker.register(swUrl)
+                    .then(() => console.log('Service Worker registrado'))
+                    .catch((err) => console.log('Erro ao registrar Service Worker:', err));
+            });
+        }
+    </script>
+</body>
+</html>
